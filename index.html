@@ -4,21 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Καλά Χριστούγεννα! 🎄✨</title>
+  <title>🎁✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-deep: #071611;
       --bg-crimson: #1d0a10;
       --gold: #f3c969;
-      --gold-soft: rgba(243, 201, 105, 0.22);
       --cream: #fffaf0;
-      --card-bg: rgba(16, 33, 26, 0.78);
+      --card-bg: rgba(16, 33, 26, 0.8);
       --orange-1: #ff5900;
       --orange-2: #e03a00;
-      --orange-dark: #b61f08;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -26,7 +24,7 @@
     html, body {
       min-height: 100%;
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 50% 12%, #173a2b 0%, var(--bg-deep) 52%, var(--bg-crimson) 100%);
+      background: radial-gradient(circle at 50% 15%, #173a2b 0%, var(--bg-deep) 52%, var(--bg-crimson) 100%);
       color: var(--cream);
       overflow-x: hidden;
     }
@@ -49,50 +47,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px 44px;
+      padding: 24px 18px 40px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(243, 201, 105, 0.13);
-      border: 1px solid rgba(243, 201, 105, 0.35);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      backdrop-filter: blur(8px);
-    }
-
-    /* Stage 1: Closed Gift Box */
+    /* Stage 1: Pure Gift Box Illustration (zero words!) */
     .intro-stage {
       text-align: center;
-      max-width: 390px;
-      width: 100%;
-      animation: fadeUp 0.7s ease-out;
-    }
-
-    .intro-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(26px, 7.2vw, 38px);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--cream);
-      margin-bottom: 10px;
-      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
-      max-width: 100%;
-    }
-
-    .intro-sub {
-      font-size: 15px;
-      color: rgba(255, 250, 240, 0.78);
-      margin-bottom: 34px;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 0.6s ease-out;
     }
 
     .gift-btn {
@@ -104,16 +69,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 24px;
       outline: none;
     }
 
     .gift-glow {
       position: absolute;
-      width: 210px;
-      height: 210px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(243, 201, 105, 0.38) 0%, rgba(224, 58, 0, 0.14) 52%, transparent 74%);
+      background: radial-gradient(circle, rgba(243, 201, 105, 0.42) 0%, rgba(224, 58, 0, 0.16) 52%, transparent 74%);
       filter: blur(12px);
       animation: pulseGlow 2.4s ease-in-out infinite;
     }
@@ -121,52 +86,51 @@
     .gift-svg-wrap {
       position: relative;
       z-index: 2;
-      width: 168px;
-      height: 168px;
-      animation: floatWobble 2.8s ease-in-out infinite;
+      width: 196px;
+      height: 196px;
+      animation: floatWobble 2.6s ease-in-out infinite;
       transition: transform 0.25s cubic-bezier(.2,.9,.3,1.2);
-      filter: drop-shadow(0 18px 28px rgba(0,0,0,0.5));
+      filter: drop-shadow(0 20px 30px rgba(0,0,0,0.52));
     }
 
     .gift-btn:active .gift-svg-wrap {
-      transform: scale(0.92);
+      transform: scale(0.91);
     }
 
-    .tap-pill {
-      margin-top: 24px;
+    .tap-icon-pill {
+      margin-top: 22px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 10px 22px;
       border-radius: 999px;
       background: linear-gradient(135deg, #d4372c, #a81c1c);
       border: 1px solid rgba(243, 201, 105, 0.55);
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
+      font-size: 20px;
       box-shadow: 0 10px 26px rgba(168, 28, 28, 0.45);
-      animation: gentleBounce 2s infinite;
+      animation: gentleBounce 1.9s infinite;
     }
 
-    /* Stage 2: Revealed Gift */
+    /* Stage 2: Revealed Message + Gift Card */
     .reveal-stage {
       display: none;
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       flex-direction: column;
       gap: 18px;
     }
 
     .reveal-stage.visible {
       display: flex;
-      animation: popReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .greeting-card {
       background: var(--card-bg);
-      border: 1px solid rgba(243, 201, 105, 0.32);
+      border: 1px solid rgba(243, 201, 105, 0.34);
       border-radius: 26px;
-      padding: 28px 22px 24px;
+      padding: 26px 22px;
       text-align: center;
       backdrop-filter: blur(16px);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -182,75 +146,42 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    .holly-top {
-      font-size: 28px;
-      margin-bottom: 10px;
-      display: inline-block;
+    .festive-doodles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .doodle-svg {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
 
     .headline {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(26px, 6.8vw, 35px);
+      font-size: clamp(26px, 6.8vw, 34px);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.24;
       color: #fffdf7;
-      margin-bottom: 16px;
       max-width: 100%;
+      overflow-wrap: break-word;
     }
 
-    .book-callout {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, rgba(243, 201, 105, 0.18), rgba(243, 201, 105, 0.07));
-      border: 1px solid rgba(243, 201, 105, 0.42);
-      color: var(--gold);
-      padding: 11px 22px;
-      border-radius: 16px;
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    }
-
-    .signature {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 21px;
-      color: rgba(255, 250, 240, 0.92);
-      padding-top: 14px;
-      border-top: 1px solid rgba(243, 201, 105, 0.18);
-    }
-
-    .signature .heart {
-      color: #ff4d5a;
-      font-style: normal;
-      display: inline-block;
-      animation: heartBeat 1.6s infinite;
-    }
-
-    /* Replica e-Gift Card */
-    .giftcard-shell {
-      background: #fdf8ee;
-      color: #163b50;
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-    }
-
+    /* Orange Gift Card Graphic */
     .orange-voucher {
       position: relative;
       background: linear-gradient(135deg, var(--orange-1) 0%, var(--orange-2) 100%);
-      border-radius: 18px;
-      padding: 20px 16px 16px;
+      border-radius: 22px;
+      padding: 22px 18px 18px;
       color: #fff;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(224, 58, 0, 0.32);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    /* Crimson heart shape on left just like original voucher */
     .voucher-heart {
       position: absolute;
       left: -26px;
@@ -265,9 +196,9 @@
       position: absolute;
       right: 16px;
       top: 14px;
-      width: 64px;
-      height: 64px;
-      opacity: 0.28;
+      width: 66px;
+      height: 66px;
+      opacity: 0.3;
       transform: rotate(-8deg);
       pointer-events: none;
     }
@@ -289,11 +220,10 @@
       text-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
 
-    .voucher-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+    .voucher-exp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
       background: rgba(0, 0, 0, 0.22);
       padding: 5px 10px;
       border-radius: 999px;
@@ -302,7 +232,7 @@
     .code-row {
       position: relative;
       z-index: 2;
-      background: rgba(145, 28, 0, 0.44);
+      background: rgba(145, 28, 0, 0.46);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 10px 12px;
@@ -322,11 +252,11 @@
     }
 
     .code-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      opacity: 0.86;
+      opacity: 0.85;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
     .code-val {
@@ -343,88 +273,38 @@
       color: #c83200;
       border: none;
       border-radius: 9px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 12px;
+      width: 38px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.18s ease;
       box-shadow: 0 3px 8px rgba(0,0,0,0.15);
     }
 
-    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn:active { transform: scale(0.93); }
     .copy-btn.copied {
       background: #14804a;
       color: #fff;
     }
 
-    /* Sky-blue message box from original voucher */
-    .note-section {
-      margin-top: 14px;
-    }
-
-    .meta-caption {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6798b4;
-      margin-bottom: 5px;
-    }
-
-    .blue-note-box {
-      background: linear-gradient(135deg, #c6e2f2 0%, #b5d8ec 100%);
-      border: 1px solid #9dc6df;
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: #163244;
-      font-size: 14.5px;
-      font-weight: 600;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .meta-grid {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(103, 152, 180, 0.25);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 14px;
-    }
-
-    .meta-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: #174059;
-    }
-
-    .sparkle-again {
-      align-self: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(243, 201, 105, 0.3);
-      color: var(--gold);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
     .locked-card {
       display: none;
-      max-width: 360px;
       background: var(--card-bg);
       border: 1px solid rgba(243, 201, 105, 0.3);
       border-radius: 22px;
-      padding: 28px 22px;
+      padding: 28px 34px;
       text-align: center;
+      font-size: 40px;
       backdrop-filter: blur(14px);
     }
 
     @keyframes floatWobble {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-10px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0) rotate(-1.8deg); }
+      50% { transform: translateY(-11px) rotate(1.8deg); }
     }
     @keyframes pulseGlow {
       0%, 100% { transform: scale(0.95); opacity: 0.75; }
@@ -435,17 +315,12 @@
       50% { transform: translateY(-4px); }
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes popReveal {
       from { opacity: 0; transform: scale(0.92) translateY(18px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.2); }
-      45% { transform: scale(1); }
     }
   </style>
 </head>
@@ -454,40 +329,24 @@
   <canvas id="fx-canvas"></canvas>
 
   <main class="page-wrap">
-    <div class="badge">🎄 MERRY CHRISTMAS • 2026 ✨</div>
+    <!-- Locked state (icons only) -->
+    <section id="locked-stage" class="locked-card">🔒🎄</section>
 
-    <!-- Locked fallback if opened without QR key -->
-    <section id="locked-stage" class="locked-card">
-      <div style="font-size:42px;margin-bottom:12px;">🔒🎄</div>
-      <h1 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:8px;">Μυστικό Χριστουγεννιάτικο Δώρο</h1>
-      <p style="font-size:14px;opacity:0.8;line-height:1.5;">Σκάναρε το εκτυπώσιμο QR code της κάρτας σου για να ξεκλειδώσεις την έκπληξη!</p>
-    </section>
-
-    <!-- Stage 1: Closed Present -->
+    <!-- Stage 1: Only the animated Christmas Gift Box drawing -->
     <section id="intro-stage" class="intro-stage">
-      <h1 class="intro-title">Έχεις ένα χριστουγεννιάτικο δώρο!</h1>
-      <p class="intro-sub">Κάποιος σου ετοίμασε μια μικρή γιορτινή έκπληξη...</p>
-
-      <button id="open-gift-btn" class="gift-btn" aria-label="Άνοιξε το δώρο">
+      <button id="open-gift-btn" class="gift-btn" aria-label="Open gift">
         <div class="gift-glow"></div>
         <div class="gift-svg-wrap">
           <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Box Base -->
             <rect x="28" y="76" width="124" height="86" rx="12" fill="url(#boxGrad)" stroke="#F3C969" stroke-width="2"/>
-            <!-- Vertical Gold Ribbon -->
             <rect x="78" y="76" width="24" height="86" fill="url(#goldGrad)"/>
-            <!-- Horizontal Gold Ribbon -->
             <rect x="28" y="108" width="124" height="20" fill="url(#goldGrad)"/>
-            <!-- Lid Shadow -->
             <rect x="24" y="74" width="132" height="8" rx="4" fill="rgba(0,0,0,0.28)"/>
-            <!-- Box Lid -->
             <rect x="20" y="52" width="140" height="26" rx="8" fill="url(#lidGrad)" stroke="#F3C969" stroke-width="2"/>
             <rect x="77" y="52" width="26" height="26" fill="url(#goldGrad)"/>
-            <!-- Ribbon Bow Left & Right -->
             <path d="M90 52C72 52 52 38 56 24C60 12 78 22 90 44Z" fill="url(#goldGrad)" stroke="#FFF3C4" stroke-width="1.5"/>
             <path d="M90 52C108 52 128 38 124 24C120 12 102 22 90 44Z" fill="url(#goldGrad)" stroke="#FFF3C4" stroke-width="1.5"/>
             <circle cx="90" cy="48" r="9" fill="#FFE08A" stroke="#C79228" stroke-width="2"/>
-            <!-- Sparkles -->
             <path d="M32 30L35 37L42 40L35 43L32 50L29 43L22 40L29 37Z" fill="#FFE79E"/>
             <path d="M148 24L150 29L155 31L150 33L148 38L146 33L141 31L146 29Z" fill="#FFE79E"/>
             <defs>
@@ -507,87 +366,72 @@
             </defs>
           </svg>
         </div>
-        <span class="tap-pill">🎁 Πάτα για άνοιγμα ✨</span>
+        <span class="tap-icon-pill">👆✨</span>
       </button>
     </section>
 
-    <!-- Stage 2: Revealed Message & Gift Card -->
+    <!-- Stage 2: Festive drawings + ONLY his exact Greeklish message + Orange Gift Card -->
     <section id="reveal-stage" class="reveal-stage">
       <article class="greeting-card">
-        <div class="holly-top">🎄✨📚</div>
-        <h1 id="g-headline" class="headline"></h1>
-        <div id="g-subheadline" class="book-callout"></div>
-        <p class="signature"><span id="g-from"></span> <span class="heart">❤️</span></p>
+        <div class="festive-doodles">
+          <!-- Christmas Tree SVG -->
+          <svg class="doodle-svg" viewBox="0 0 100 100" fill="none">
+            <path d="M50 6L54 17L65 17.5L56 24.5L59 35L50 29L41 35L44 24.5L35 17.5L46 17Z" fill="#F3C969"/>
+            <path d="M50 24L70 48H59L76 68H63L80 85H20L37 68H24L41 48H30L50 24Z" fill="#1F5C43" stroke="#F3C969" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="44" y="85" width="12" height="10" rx="2" fill="#8D5832"/>
+            <circle cx="45" cy="48" r="3.5" fill="#EA3838"/>
+            <circle cx="57" cy="59" r="3.5" fill="#F3C969"/>
+            <circle cx="39" cy="67" r="3.5" fill="#F3C969"/>
+            <circle cx="54" cy="76" r="3.5" fill="#EA3838"/>
+          </svg>
+          <!-- Open Book SVG -->
+          <svg class="doodle-svg" viewBox="0 0 64 64" fill="none">
+            <path d="M8 16C16 14 26 16 32 21C38 16 48 14 56 16V48C48 46 38 48 32 53C26 48 16 46 8 48V16Z" fill="#FFF5DC" stroke="#F3C969" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M32 21V53" stroke="#D9A441" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M14 25H26M14 32H25M14 39H24M38 25H50M39 32H50M40 39H50" stroke="#A67C37" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="g-message" class="headline"></h1>
       </article>
 
-      <article class="giftcard-shell">
-        <div class="orange-voucher">
-          <!-- Heart silhouette matching voucher -->
-          <svg class="voucher-heart" viewBox="0 0 200 200" fill="none">
-            <path d="M95 178C95 178 15 126 15 66C15 36 39 14 67 14C84 14 95 24 95 24C95 24 106 14 123 14C151 14 175 36 175 66C175 126 95 178 95 178Z" fill="#B51B04"/>
-          </svg>
-          <!-- Gift box icon watermark -->
-          <svg class="voucher-gift-icon" viewBox="0 0 64 64" fill="none" stroke="#8C1D00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="8" y="24" width="48" height="32" rx="3"/>
-            <rect x="4" y="16" width="56" height="8" rx="2"/>
-            <line x1="32" y1="16" x2="32" y2="56"/>
-            <path d="M32 16C24 16 18 11 20 6C22 2 29 7 32 16Z"/>
-            <path d="M32 16C40 16 46 11 44 6C42 2 35 7 32 16Z"/>
-          </svg>
+      <article class="orange-voucher">
+        <svg class="voucher-heart" viewBox="0 0 200 200" fill="none">
+          <path d="M95 178C95 178 15 126 15 66C15 36 39 14 67 14C84 14 95 24 95 24C95 24 106 14 123 14C151 14 175 36 175 66C175 126 95 178 95 178Z" fill="#B51B04"/>
+        </svg>
+        <svg class="voucher-gift-icon" viewBox="0 0 64 64" fill="none" stroke="#8C1D00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="24" width="48" height="32" rx="3"/>
+          <rect x="4" y="16" width="56" height="8" rx="2"/>
+          <line x1="32" y1="16" x2="32" y2="56"/>
+          <path d="M32 16C24 16 18 11 20 6C22 2 29 7 32 16Z"/>
+          <path d="M32 16C40 16 46 11 44 6C42 2 35 7 32 16Z"/>
+        </svg>
 
-          <div class="voucher-top">
-            <div id="g-amount" class="voucher-amount"></div>
-            <div class="voucher-tag">e-Gift Card</div>
-          </div>
-
-          <div class="code-row">
-            <div class="code-info">
-              <span class="code-label">Κωδ. Δωροκάρτας</span>
-              <span id="g-code" class="code-val"></span>
-            </div>
-            <button class="copy-btn" data-copy="code">Αντιγραφή</button>
-          </div>
-
-          <div class="code-row">
-            <div class="code-info">
-              <span class="code-label">PIN</span>
-              <span id="g-pin" class="code-val"></span>
-            </div>
-            <button class="copy-btn" data-copy="pin">Αντιγραφή</button>
-          </div>
+        <div class="voucher-top">
+          <div id="g-amount" class="voucher-amount"></div>
+          <div id="g-expiry" class="voucher-exp"></div>
         </div>
 
-        <div class="note-section">
-          <div class="meta-caption">Μήνυμα</div>
-          <div id="g-note" class="blue-note-box"></div>
+        <div class="code-row">
+          <div class="code-info">
+            <span class="code-label">CODE</span>
+            <span id="g-code" class="code-val"></span>
+          </div>
+          <button class="copy-btn" data-copy="code" aria-label="Copy code">📋</button>
         </div>
 
-        <div class="meta-grid">
-          <div>
-            <div class="meta-caption">Αξία</div>
-            <div id="g-meta-amount" class="meta-val"></div>
+        <div class="code-row">
+          <div class="code-info">
+            <span class="code-label">PIN</span>
+            <span id="g-pin" class="code-val"></span>
           </div>
-          <div>
-            <div class="meta-caption">Αποστολέας</div>
-            <div id="g-sender" class="meta-val"></div>
-          </div>
-          <div>
-            <div class="meta-caption">Κωδικός</div>
-            <div id="g-meta-code" class="meta-val" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;"></div>
-          </div>
-          <div>
-            <div class="meta-caption">Ημ/νία λήξης</div>
-            <div id="g-expiry" class="meta-val"></div>
-          </div>
+          <button class="copy-btn" data-copy="pin" aria-label="Copy PIN">📋</button>
         </div>
       </article>
-
-      <button id="confetti-btn" class="sparkle-again">✨ Ρίξε ξανά χρυσόσκονη</button>
     </section>
   </main>
 
   <script>
-    const BUNDLE = {"n":"GIsfBeOa2qo2vx4J","c":"RN3CvSgkciA1lLoD34rGSkvod12qm9tC1XjSJlpfeLJkTva7Ln_g9sb7_pHmxd9C0gsuVutC4dXJwAotDBOmFNAGyRkrz2Rs6E6JpES4a5jMAXq6CFPGz6JYvNBrPyxXS72uSLUV-0rm27l59V8iXa8KGN8-JEosxdHSbp5kfH_XMoeR5stkVEDs0lcpI914bCjSKVm3XLasntsPmbxqJwW3ozUSkZwW-rGgP7S1FE7DLbbG-uyN9-mdcGnRX2bdUBL5IpX6gCZUBpOQsmlV9RQPbxJmkukOE577U6C8mA6N6twMJ6Vg6q3VVDlaxRnvdwie6Zjw_JTwA_eXq_FXDzj5E4HBcLbD5sX3ZikHAInX55iH2jF5MNHw9OHxQkSksTtcu6WHFd_HsZrDokZHs0Of4Q","m":"V5FfG4tm1Rkh-mra"};
+    const BUNDLE = {"n":"aow5Yqprpp2Td_d1","c":"EQpAna82E1Hu2R2RR51C4JLFVxouSAImRGSADsbDKGhoCoelHcvSSbvv85_z5FDp4wi4e0Ed1fAemfs2ZQSSOFsVIpKsLfwvo48x9mbvloBICNt_VxGJ8DmypeDW9VURF8Ovyzy-lKuikNjfwh6SV1b5JOOD92DRlYff3Xs04qY1-I0L3l76J-9S4gKzbaiCemrSWSccvf2X","m":"NaIkjz4k8i4DLyGn"};
 
     const K = new Uint32Array([
       0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
@@ -701,28 +545,21 @@
       introEl.style.display = 'none';
       lockedEl.style.display = 'block';
     } else {
-      document.getElementById('g-headline').textContent = data.headline;
-      document.getElementById('g-subheadline').textContent = data.subheadline;
-      document.getElementById('g-from').textContent = data.from;
+      document.getElementById('g-message').textContent = data.message;
       document.getElementById('g-amount').textContent = data.amount;
       document.getElementById('g-code').textContent = data.code;
       document.getElementById('g-pin').textContent = data.pin;
-      document.getElementById('g-note').textContent = data.note;
-      document.getElementById('g-meta-amount').textContent = data.amount;
-      document.getElementById('g-sender').textContent = data.sender;
-      document.getElementById('g-meta-code').textContent = data.code;
       document.getElementById('g-expiry').textContent = data.expiry;
     }
 
-    // Copy buttons with iOS Safari support
     function copyText(txt, btn) {
       const done = () => {
-        btn.textContent = '✓ Αντιγράφηκε';
+        btn.textContent = '✓';
         btn.classList.add('copied');
         setTimeout(() => {
-          btn.textContent = 'Αντιγραφή';
+          btn.textContent = '📋';
           btn.classList.remove('copied');
-        }, 2000);
+        }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
@@ -752,7 +589,6 @@
       });
     });
 
-    // Gentle Snowfall Canvas
     const snowCanvas = document.getElementById('snow-canvas');
     const sctx = snowCanvas.getContext('2d');
     const fxCanvas = document.getElementById('fx-canvas');
@@ -837,8 +673,6 @@
       burstConfetti();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-
-    document.getElementById('confetti-btn').addEventListener('click', burstConfetti);
   </script>
 </body>
 </html>
