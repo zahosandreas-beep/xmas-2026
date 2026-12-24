@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Καλά Χριστούγεννα! 🎄✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #071611;
+      --bg-crimson: #1d0a10;
+      --gold: #f3c969;
+      --gold-soft: rgba(243, 201, 105, 0.22);
+      --cream: #fffaf0;
+      --card-bg: rgba(16, 33, 26, 0.78);
+      --orange-1: #ff5900;
+      --orange-2: #e03a00;
+      --orange-dark: #b61f08;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 12%, #173a2b 0%, var(--bg-deep) 52%, var(--bg-crimson) 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    #snow-canvas, #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #fx-canvas { z-index: 30; }
+
+    .page-wrap {
+      position: relative;
+      z-index: 5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 44px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(243, 201, 105, 0.13);
+      border: 1px solid rgba(243, 201, 105, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Stage 1: Closed Gift Box */
+    .intro-stage {
+      text-align: center;
+      max-width: 390px;
+      width: 100%;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 9vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--cream);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    }
+
+    .intro-sub {
+      font-size: 15px;
+      color: rgba(255, 250, 240, 0.78);
+      margin-bottom: 34px;
+      line-height: 1.5;
+    }
+
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      outline: none;
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 201, 105, 0.38) 0%, rgba(224, 58, 0, 0.14) 52%, transparent 74%);
+      filter: blur(12px);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .gift-svg-wrap {
+      position: relative;
+      z-index: 2;
+      width: 168px;
+      height: 168px;
+      animation: floatWobble 2.8s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(.2,.9,.3,1.2);
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,0.5));
+    }
+
+    .gift-btn:active .gift-svg-wrap {
+      transform: scale(0.92);
+    }
+
+    .tap-pill {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d4372c, #a81c1c);
+      border: 1px solid rgba(243, 201, 105, 0.55);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 26px rgba(168, 28, 28, 0.45);
+      animation: gentleBounce 2s infinite;
+    }
+
+    /* Stage 2: Revealed Gift */
+    .reveal-stage {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .reveal-stage.visible {
+      display: flex;
+      animation: popReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .greeting-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(243, 201, 105, 0.32);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .greeting-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 15%; right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .holly-top {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(29px, 7.6vw, 37px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: #fffdf7;
+      margin-bottom: 16px;
+    }
+
+    .book-callout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(243, 201, 105, 0.18), rgba(243, 201, 105, 0.07));
+      border: 1px solid rgba(243, 201, 105, 0.42);
+      color: var(--gold);
+      padding: 11px 22px;
+      border-radius: 16px;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 21px;
+      color: rgba(255, 250, 240, 0.92);
+      padding-top: 14px;
+      border-top: 1px solid rgba(243, 201, 105, 0.18);
+    }
+
+    .signature .heart {
+      color: #ff4d5a;
+      font-style: normal;
+      display: inline-block;
+      animation: heartBeat 1.6s infinite;
+    }
+
+    /* Replica e-Gift Card */
+    .giftcard-shell {
+      background: #fdf8ee;
+      color: #163b50;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .orange-voucher {
+      position: relative;
+      background: linear-gradient(135deg, var(--orange-1) 0%, var(--orange-2) 100%);
+      border-radius: 18px;
+      padding: 20px 16px 16px;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(224, 58, 0, 0.32);
+    }
+
+    /* Crimson heart shape on left just like original voucher */
+    .voucher-heart {
+      position: absolute;
+      left: -26px;
+      top: -12px;
+      width: 215px;
+      height: 215px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .voucher-gift-icon {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 64px;
+      height: 64px;
+      opacity: 0.28;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .voucher-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .voucher-amount {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .voucher-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .code-row {
+      position: relative;
+      z-index: 2;
+      background: rgba(145, 28, 0, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .code-row:last-child { margin-bottom: 0; }
+
+    .code-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .code-label {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.86;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .code-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: #fff;
+      color: #c83200;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn.copied {
+      background: #14804a;
+      color: #fff;
+    }
+
+    /* Sky-blue message box from original voucher */
+    .note-section {
+      margin-top: 14px;
+    }
+
+    .meta-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6798b4;
+      margin-bottom: 5px;
+    }
+
+    .blue-note-box {
+      background: linear-gradient(135deg, #c6e2f2 0%, #b5d8ec 100%);
+      border: 1px solid #9dc6df;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #163244;
+      font-size: 14.5px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meta-grid {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(103, 152, 180, 0.25);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+
+    .meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #174059;
+    }
+
+    .sparkle-again {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(243, 201, 105, 0.3);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .locked-card {
+      display: none;
+      max-width: 360px;
+      background: var(--card-bg);
+      border: 1px solid rgba(243, 201, 105, 0.3);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    @keyframes floatWobble {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popReveal {
+      from { opacity: 0; transform: scale(0.92) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      45% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="page-wrap">
+    <div class="badge">🎄 MERRY CHRISTMAS • 2026 ✨</div>
+
+    <!-- Locked fallback if opened without QR key -->
+    <section id="locked-stage" class="locked-card">
+      <div style="font-size:42px;margin-bottom:12px;">🔒🎄</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:8px;">Μυστικό Χριστουγεννιάτικο Δώρο</h1>
+      <p style="font-size:14px;opacity:0.8;line-height:1.5;">Σκάναρε το εκτυπώσιμο QR code της κάρτας σου για να ξεκλειδώσεις την έκπληξη!</p>
+    </section>
+
+    <!-- Stage 1: Closed Present -->
+    <section id="intro-stage" class="intro-stage">
+      <h1 class="intro-title">Έχεις ένα χριστουγεννιάτικο δώρο!</h1>
+      <p class="intro-sub">Κάποιος σου ετοίμασε μια μικρή γιορτινή έκπληξη...</p>
+
+      <button id="open-gift-btn" class="gift-btn" aria-label="Άνοιξε το δώρο">
+        <div class="gift-glow"></div>
+        <div class="gift-svg-wrap">
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Box Base -->
+            <rect x="28" y="76" width="124" height="86" rx="12" fill="url(#boxGrad)" stroke="#F3C969" stroke-width="2"/>
+            <!-- Vertical Gold Ribbon -->
+            <rect x="78" y="76" width="24" height="86" fill="url(#goldGrad)"/>
+            <!-- Horizontal Gold Ribbon -->
+            <rect x="28" y="108" width="124" height="20" fill="url(#goldGrad)"/>
+            <!-- Lid Shadow -->
+            <rect x="24" y="74" width="132" height="8" rx="4" fill="rgba(0,0,0,0.28)"/>
+            <!-- Box Lid -->
+            <rect x="20" y="52" width="140" height="26" rx="8" fill="url(#lidGrad)" stroke="#F3C969" stroke-width="2"/>
+            <rect x="77" y="52" width="26" height="26" fill="url(#goldGrad)"/>
+            <!-- Ribbon Bow Left & Right -->
+            <path d="M90 52C72 52 52 38 56 24C60 12 78 22 90 44Z" fill="url(#goldGrad)" stroke="#FFF3C4" stroke-width="1.5"/>
+            <path d="M90 52C108 52 128 38 124 24C120 12 102 22 90 44Z" fill="url(#goldGrad)" stroke="#FFF3C4" stroke-width="1.5"/>
+            <circle cx="90" cy="48" r="9" fill="#FFE08A" stroke="#C79228" stroke-width="2"/>
+            <!-- Sparkles -->
+            <path d="M32 30L35 37L42 40L35 43L32 50L29 43L22 40L29 37Z" fill="#FFE79E"/>
+            <path d="M148 24L150 29L155 31L150 33L148 38L146 33L141 31L146 29Z" fill="#FFE79E"/>
+            <defs>
+              <linearGradient id="boxGrad" x1="28" y1="76" x2="152" y2="162" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D92B2B"/>
+                <stop offset="1" stop-color="#8F1118"/>
+              </linearGradient>
+              <linearGradient id="lidGrad" x1="20" y1="52" x2="160" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#EA3838"/>
+                <stop offset="1" stop-color="#A5171D"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="78" y1="20" x2="104" y2="162" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFE49C"/>
+                <stop offset="0.5" stop-color="#E5B246"/>
+                <stop offset="1" stop-color="#B8821C"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="tap-pill">🎁 Πάτα για άνοιγμα ✨</span>
+      </button>
+    </section>
+
+    <!-- Stage 2: Revealed Message & Gift Card -->
+    <section id="reveal-stage" class="reveal-stage">
+      <article class="greeting-card">
+        <div class="holly-top">🎄✨📚</div>
+        <h1 id="g-headline" class="headline"></h1>
+        <div id="g-subheadline" class="book-callout"></div>
+        <p class="signature"><span id="g-from"></span> <span class="heart">❤️</span></p>
+      </article>
+
+      <article class="giftcard-shell">
+        <div class="orange-voucher">
+          <!-- Heart silhouette matching voucher -->
+          <svg class="voucher-heart" viewBox="0 0 200 200" fill="none">
+            <path d="M95 178C95 178 15 126 15 66C15 36 39 14 67 14C84 14 95 24 95 24C95 24 106 14 123 14C151 14 175 36 175 66C175 126 95 178 95 178Z" fill="#B51B04"/>
+          </svg>
+          <!-- Gift box icon watermark -->
+          <svg class="voucher-gift-icon" viewBox="0 0 64 64" fill="none" stroke="#8C1D00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="24" width="48" height="32" rx="3"/>
+            <rect x="4" y="16" width="56" height="8" rx="2"/>
+            <line x1="32" y1="16" x2="32" y2="56"/>
+            <path d="M32 16C24 16 18 11 20 6C22 2 29 7 32 16Z"/>
+            <path d="M32 16C40 16 46 11 44 6C42 2 35 7 32 16Z"/>
+          </svg>
+
+          <div class="voucher-top">
+            <div id="g-amount" class="voucher-amount"></div>
+            <div class="voucher-tag">e-Gift Card</div>
+          </div>
+
+          <div class="code-row">
+            <div class="code-info">
+              <span class="code-label">Κωδ. Δωροκάρτας</span>
+              <span id="g-code" class="code-val"></span>
+            </div>
+            <button class="copy-btn" data-copy="code">Αντιγραφή</button>
+          </div>
+
+          <div class="code-row">
+            <div class="code-info">
+              <span class="code-label">PIN</span>
+              <span id="g-pin" class="code-val"></span>
+            </div>
+            <button class="copy-btn" data-copy="pin">Αντιγραφή</button>
+          </div>
+        </div>
+
+        <div class="note-section">
+          <div class="meta-caption">Μήνυμα</div>
+          <div id="g-note" class="blue-note-box"></div>
+        </div>
+
+        <div class="meta-grid">
+          <div>
+            <div class="meta-caption">Αξία</div>
+            <div id="g-meta-amount" class="meta-val"></div>
+          </div>
+          <div>
+            <div class="meta-caption">Αποστολέας</div>
+            <div id="g-sender" class="meta-val"></div>
+          </div>
+          <div>
+            <div class="meta-caption">Κωδικός</div>
+            <div id="g-meta-code" class="meta-val" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;"></div>
+          </div>
+          <div>
+            <div class="meta-caption">Ημ/νία λήξης</div>
+            <div id="g-expiry" class="meta-val"></div>
+          </div>
+        </div>
+      </article>
+
+      <button id="confetti-btn" class="sparkle-again">✨ Ρίξε ξανά χρυσόσκονη</button>
+    </section>
+  </main>
+
+  <script>
+    const BUNDLE = {"n":"GIsfBeOa2qo2vx4J","c":"RN3CvSgkciA1lLoD34rGSkvod12qm9tC1XjSJlpfeLJkTva7Ln_g9sb7_pHmxd9C0gsuVutC4dXJwAotDBOmFNAGyRkrz2Rs6E6JpES4a5jMAXq6CFPGz6JYvNBrPyxXS72uSLUV-0rm27l59V8iXa8KGN8-JEosxdHSbp5kfH_XMoeR5stkVEDs0lcpI914bCjSKVm3XLasntsPmbxqJwW3ozUSkZwW-rGgP7S1FE7DLbbG-uyN9-mdcGnRX2bdUBL5IpX6gCZUBpOQsmlV9RQPbxJmkukOE577U6C8mA6N6twMJ6Vg6q3VVDlaxRnvdwie6Zjw_JTwA_eXq_FXDzj5E4HBcLbD5sX3ZikHAInX55iH2jF5MNHw9OHxQkSksTtcu6WHFd_HsZrDokZHs0Of4Q","m":"V5FfG4tm1Rkh-mra"};
+
+    const K = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+
+    function sha256(msgBytes) {
+      const l = msgBytes.length;
+      const bitLenHi = Math.floor((l * 8) / 0x100000000);
+      const bitLenLo = (l * 8) >>> 0;
+      const padLen = ((l + 9 + 63) & ~63);
+      const buf = new Uint8Array(padLen);
+      buf.set(msgBytes);
+      buf[l] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 8, bitLenHi, false);
+      dv.setUint32(padLen - 4, bitLenLo, false);
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Uint32Array(64);
+
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = ((w[i-15] >>> 7) | (w[i-15] << 25)) ^ ((w[i-15] >>> 18) | (w[i-15] << 14)) ^ (w[i-15] >>> 3);
+          const s1 = ((w[i-2] >>> 17) | (w[i-2] << 15)) ^ ((w[i-2] >>> 19) | (w[i-2] << 13)) ^ (w[i-2] >>> 10);
+          w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let i = 0; i < 64; i++) {
+          const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+
+      const out = new Uint8Array(32);
+      const odv = new DataView(out.buffer);
+      [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, idx) => odv.setUint32(idx * 4, v, false));
+      return out;
+    }
+
+    function b64urlDecode(str) {
+      const clean = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+      const pad = clean + '==='.slice((clean.length + 3) % 4);
+      const bin = atob(pad);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function decryptPayload(bundle, keyStr) {
+      try {
+        if (!keyStr || keyStr.length < 16) return null;
+        const keyBytes = b64urlDecode(keyStr);
+        const nonceBytes = b64urlDecode(bundle.n);
+        const cipher = b64urlDecode(bundle.c);
+        const mac = b64urlDecode(bundle.m);
+
+        const macIn = new Uint8Array(keyBytes.length + nonceBytes.length + cipher.length + 3);
+        macIn.set(keyBytes, 0);
+        macIn.set(nonceBytes, keyBytes.length);
+        macIn.set([0x4d, 0x41, 0x43], keyBytes.length + nonceBytes.length);
+        macIn.set(cipher, keyBytes.length + nonceBytes.length + 3);
+        const expectedMac = sha256(macIn).slice(0, 12);
+
+        if (mac.length !== expectedMac.length) return null;
+        let diff = 0;
+        for (let i = 0; i < mac.length; i++) diff |= (mac[i] ^ expectedMac[i]);
+        if (diff !== 0) return null;
+
+        const plain = new Uint8Array(cipher.length);
+        for (let off = 0, ctr = 0; off < cipher.length; off += 32, ctr++) {
+          const blockIn = new Uint8Array(keyBytes.length + nonceBytes.length + 4);
+          blockIn.set(keyBytes, 0);
+          blockIn.set(nonceBytes, keyBytes.length);
+          new DataView(blockIn.buffer).setUint32(keyBytes.length + nonceBytes.length, ctr, false);
+          const stream = sha256(blockIn);
+          for (let i = 0; i < 32 && off + i < cipher.length; i++) {
+            plain[off + i] = cipher[off + i] ^ stream[i];
+          }
+        }
+        return JSON.parse(new TextDecoder().decode(plain));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const rawKey = decodeURIComponent(location.hash.slice(1));
+    const data = decryptPayload(BUNDLE, rawKey);
+
+    const introEl = document.getElementById('intro-stage');
+    const lockedEl = document.getElementById('locked-stage');
+    const revealEl = document.getElementById('reveal-stage');
+
+    if (!data) {
+      introEl.style.display = 'none';
+      lockedEl.style.display = 'block';
+    } else {
+      document.getElementById('g-headline').textContent = data.headline;
+      document.getElementById('g-subheadline').textContent = data.subheadline;
+      document.getElementById('g-from').textContent = data.from;
+      document.getElementById('g-amount').textContent = data.amount;
+      document.getElementById('g-code').textContent = data.code;
+      document.getElementById('g-pin').textContent = data.pin;
+      document.getElementById('g-note').textContent = data.note;
+      document.getElementById('g-meta-amount').textContent = data.amount;
+      document.getElementById('g-sender').textContent = data.sender;
+      document.getElementById('g-meta-code').textContent = data.code;
+      document.getElementById('g-expiry').textContent = data.expiry;
+    }
+
+    // Copy buttons with iOS Safari support
+    function copyText(txt, btn) {
+      const done = () => {
+        btn.textContent = '✓ Αντιγράφηκε';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Αντιγραφή';
+          btn.classList.remove('copied');
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else {
+        fallbackCopy(txt, done);
+      }
+    }
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!data) return;
+        const val = btn.dataset.copy === 'code' ? data.code : data.pin;
+        copyText(val, btn);
+      });
+    });
+
+    // Gentle Snowfall Canvas
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sctx = snowCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fctx = fxCanvas.getContext('2d');
+    let W = 0, H = 0;
+
+    function resize() {
+      W = snowCanvas.width = fxCanvas.width = window.innerWidth;
+      H = snowCanvas.height = fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const flakes = Array.from({ length: 55 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.4 + 0.9,
+      vy: Math.random() * 0.7 + 0.35,
+      vx: (Math.random() - 0.5) * 0.4,
+      a: Math.random() * 0.55 + 0.25
+    }));
+
+    let particles = [];
+    function burstConfetti() {
+      const colors = ['#F3C969', '#FF5900', '#FF3B5C', '#FFF5D6', '#2ECC71', '#FFD700'];
+      const cx = W / 2, cy = Math.min(H * 0.38, 300);
+      for (let i = 0; i < 95; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 8 + 2.5;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 3.2,
+          size: Math.random() * 7 + 4,
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.22,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+    }
+
+    function tick() {
+      sctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        if (f.x > W + 6) f.x = -6;
+        if (f.x < -6) f.x = W + 6;
+        sctx.beginPath();
+        sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sctx.fillStyle = 'rgba(255, 250, 240,' + f.a + ')';
+        sctx.fill();
+      }
+
+      fctx.clearRect(0, 0, W, H);
+      particles = particles.filter(p => p.alpha > 0.03);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.17;
+        p.vx *= 0.985;
+        p.rot += p.vr;
+        p.alpha *= 0.984;
+        fctx.save();
+        fctx.translate(p.x, p.y);
+        fctx.rotate(p.rot);
+        fctx.globalAlpha = p.alpha;
+        fctx.fillStyle = p.color;
+        fctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        fctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    document.getElementById('open-gift-btn').addEventListener('click', () => {
+      if (!data) return;
+      introEl.style.display = 'none';
+      revealEl.classList.add('visible');
+      burstConfetti();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('confetti-btn').addEventListener('click', burstConfetti);
+  </script>
+</body>
+</html>
